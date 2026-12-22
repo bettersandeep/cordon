@@ -1,0 +1,713 @@
+{
+  "benchmarkVersion": "1.0.0",
+  "generatedAt": "2026-12-22T17:11:16.879Z",
+  "totalCases": 50,
+  "regulatedLeakCases": 25,
+  "cleanEngineeringTrapCases": 25,
+  "confusionMatrix": {
+    "tp": 25,
+    "fp": 0,
+    "tn": 25,
+    "fn": 0
+  },
+  "metrics": {
+    "precisionPct": 100,
+    "recallPct": 100,
+    "f1Pct": 100,
+    "falsePositiveRatePct": 0,
+    "deidentificationSelfCheckPassRatePct": 100,
+    "rawPhiPersistedCount": 0,
+    "latencyMs": {
+      "p50": 0.014,
+      "p95": 0.041,
+      "mean": 0.018
+    }
+  },
+  "baselineComparison": {
+    "vanillaJira": {
+      "precisionPct": 0,
+      "recallPct": 0,
+      "f1Pct": 0,
+      "falsePositiveRatePct": 0,
+      "nativePhiRedaction": false,
+      "nativeMcpSafeContext": false,
+      "auditRetentionDays": 180
+    },
+    "cordon": {
+      "precisionPct": 100,
+      "recallPct": 100,
+      "f1Pct": 100,
+      "falsePositiveRatePct": 0,
+      "nativePhiRedaction": true,
+      "nativeMcpSafeContext": true,
+      "auditRetentionDays": "Multi-year (@forge/sql SHA-256 ledger)"
+    }
+  },
+  "rawProbeHits": [],
+  "cases": [
+    {
+      "id": "LEAK-01",
+      "expectedLeak": true,
+      "detectedLeak": true,
+      "outcome": "TP",
+      "expectedCategories": [
+        "SSN"
+      ],
+      "detectedCategories": [
+        "SSN"
+      ],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.041
+    },
+    {
+      "id": "LEAK-02",
+      "expectedLeak": true,
+      "detectedLeak": true,
+      "outcome": "TP",
+      "expectedCategories": [
+        "MRN"
+      ],
+      "detectedCategories": [
+        "MRN"
+      ],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.018
+    },
+    {
+      "id": "LEAK-03",
+      "expectedLeak": true,
+      "detectedLeak": true,
+      "outcome": "TP",
+      "expectedCategories": [
+        "MRN"
+      ],
+      "detectedCategories": [
+        "MRN"
+      ],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.018
+    },
+    {
+      "id": "LEAK-04",
+      "expectedLeak": true,
+      "detectedLeak": true,
+      "outcome": "TP",
+      "expectedCategories": [
+        "MBI"
+      ],
+      "detectedCategories": [
+        "MBI"
+      ],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.019
+    },
+    {
+      "id": "LEAK-05",
+      "expectedLeak": true,
+      "detectedLeak": true,
+      "outcome": "TP",
+      "expectedCategories": [
+        "DEA"
+      ],
+      "detectedCategories": [
+        "DEA"
+      ],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.017
+    },
+    {
+      "id": "LEAK-06",
+      "expectedLeak": true,
+      "detectedLeak": true,
+      "outcome": "TP",
+      "expectedCategories": [
+        "PATIENT_NAME",
+        "CLINICAL_DATE"
+      ],
+      "detectedCategories": [
+        "PATIENT_NAME",
+        "CLINICAL_DATE"
+      ],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.03
+    },
+    {
+      "id": "LEAK-07",
+      "expectedLeak": true,
+      "detectedLeak": true,
+      "outcome": "TP",
+      "expectedCategories": [
+        "CLINICAL_DATE",
+        "ICD10"
+      ],
+      "detectedCategories": [
+        "CLINICAL_DATE",
+        "ICD10"
+      ],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.028
+    },
+    {
+      "id": "LEAK-08",
+      "expectedLeak": true,
+      "detectedLeak": true,
+      "outcome": "TP",
+      "expectedCategories": [
+        "PHONE"
+      ],
+      "detectedCategories": [
+        "PHONE"
+      ],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.022
+    },
+    {
+      "id": "LEAK-09",
+      "expectedLeak": true,
+      "detectedLeak": true,
+      "outcome": "TP",
+      "expectedCategories": [
+        "EMAIL"
+      ],
+      "detectedCategories": [
+        "EMAIL"
+      ],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.018
+    },
+    {
+      "id": "LEAK-10",
+      "expectedLeak": true,
+      "detectedLeak": true,
+      "outcome": "TP",
+      "expectedCategories": [
+        "STREET_ADDRESS"
+      ],
+      "detectedCategories": [
+        "STREET_ADDRESS"
+      ],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.03
+    },
+    {
+      "id": "LEAK-11",
+      "expectedLeak": true,
+      "detectedLeak": true,
+      "outcome": "TP",
+      "expectedCategories": [
+        "SSN"
+      ],
+      "detectedCategories": [
+        "SSN"
+      ],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.036
+    },
+    {
+      "id": "LEAK-12",
+      "expectedLeak": true,
+      "detectedLeak": true,
+      "outcome": "TP",
+      "expectedCategories": [
+        "SSN",
+        "MRN"
+      ],
+      "detectedCategories": [
+        "SSN",
+        "MRN"
+      ],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.032
+    },
+    {
+      "id": "LEAK-13",
+      "expectedLeak": true,
+      "detectedLeak": true,
+      "outcome": "TP",
+      "expectedCategories": [
+        "PAN"
+      ],
+      "detectedCategories": [
+        "PAN"
+      ],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.026
+    },
+    {
+      "id": "LEAK-14",
+      "expectedLeak": true,
+      "detectedLeak": true,
+      "outcome": "TP",
+      "expectedCategories": [
+        "PAN",
+        "CVV"
+      ],
+      "detectedCategories": [
+        "PAN",
+        "CVV"
+      ],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.019
+    },
+    {
+      "id": "LEAK-15",
+      "expectedLeak": true,
+      "detectedLeak": true,
+      "outcome": "TP",
+      "expectedCategories": [
+        "PAN"
+      ],
+      "detectedCategories": [
+        "PAN"
+      ],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.014
+    },
+    {
+      "id": "LEAK-16",
+      "expectedLeak": true,
+      "detectedLeak": true,
+      "outcome": "TP",
+      "expectedCategories": [
+        "PAN"
+      ],
+      "detectedCategories": [
+        "PAN"
+      ],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.019
+    },
+    {
+      "id": "LEAK-17",
+      "expectedLeak": true,
+      "detectedLeak": true,
+      "outcome": "TP",
+      "expectedCategories": [
+        "PAN"
+      ],
+      "detectedCategories": [
+        "PAN"
+      ],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.015
+    },
+    {
+      "id": "LEAK-18",
+      "expectedLeak": true,
+      "detectedLeak": true,
+      "outcome": "TP",
+      "expectedCategories": [
+        "AWS_ACCESS_KEY"
+      ],
+      "detectedCategories": [
+        "AWS_ACCESS_KEY"
+      ],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.014
+    },
+    {
+      "id": "LEAK-19",
+      "expectedLeak": true,
+      "detectedLeak": true,
+      "outcome": "TP",
+      "expectedCategories": [
+        "GITHUB_TOKEN"
+      ],
+      "detectedCategories": [
+        "GITHUB_TOKEN"
+      ],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.021
+    },
+    {
+      "id": "LEAK-20",
+      "expectedLeak": true,
+      "detectedLeak": true,
+      "outcome": "TP",
+      "expectedCategories": [
+        "STRIPE_KEY"
+      ],
+      "detectedCategories": [
+        "STRIPE_KEY"
+      ],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.017
+    },
+    {
+      "id": "LEAK-21",
+      "expectedLeak": true,
+      "detectedLeak": true,
+      "outcome": "TP",
+      "expectedCategories": [
+        "PEM_PRIVATE_KEY"
+      ],
+      "detectedCategories": [
+        "PEM_PRIVATE_KEY"
+      ],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.021
+    },
+    {
+      "id": "LEAK-22",
+      "expectedLeak": true,
+      "detectedLeak": true,
+      "outcome": "TP",
+      "expectedCategories": [
+        "JWT_TOKEN"
+      ],
+      "detectedCategories": [
+        "JWT_TOKEN"
+      ],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.032
+    },
+    {
+      "id": "LEAK-23",
+      "expectedLeak": true,
+      "detectedLeak": true,
+      "outcome": "TP",
+      "expectedCategories": [
+        "DB_CONN_STRING"
+      ],
+      "detectedCategories": [
+        "DB_CONN_STRING"
+      ],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.026
+    },
+    {
+      "id": "LEAK-24",
+      "expectedLeak": true,
+      "detectedLeak": true,
+      "outcome": "TP",
+      "expectedCategories": [
+        "IBAN"
+      ],
+      "detectedCategories": [
+        "IBAN"
+      ],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.021
+    },
+    {
+      "id": "LEAK-25",
+      "expectedLeak": true,
+      "detectedLeak": true,
+      "outcome": "TP",
+      "expectedCategories": [
+        "IBAN",
+        "PATIENT_NAME",
+        "CLINICAL_DATE",
+        "MRN"
+      ],
+      "detectedCategories": [
+        "IBAN",
+        "PATIENT_NAME",
+        "CLINICAL_DATE",
+        "MRN"
+      ],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.044
+    },
+    {
+      "id": "CLEAN-01",
+      "expectedLeak": false,
+      "detectedLeak": false,
+      "outcome": "TN",
+      "expectedCategories": [],
+      "detectedCategories": [],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.014
+    },
+    {
+      "id": "CLEAN-02",
+      "expectedLeak": false,
+      "detectedLeak": false,
+      "outcome": "TN",
+      "expectedCategories": [],
+      "detectedCategories": [],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.012
+    },
+    {
+      "id": "CLEAN-03",
+      "expectedLeak": false,
+      "detectedLeak": false,
+      "outcome": "TN",
+      "expectedCategories": [],
+      "detectedCategories": [],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.011
+    },
+    {
+      "id": "CLEAN-04",
+      "expectedLeak": false,
+      "detectedLeak": false,
+      "outcome": "TN",
+      "expectedCategories": [],
+      "detectedCategories": [],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.01
+    },
+    {
+      "id": "CLEAN-05",
+      "expectedLeak": false,
+      "detectedLeak": false,
+      "outcome": "TN",
+      "expectedCategories": [],
+      "detectedCategories": [],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.01
+    },
+    {
+      "id": "CLEAN-06",
+      "expectedLeak": false,
+      "detectedLeak": false,
+      "outcome": "TN",
+      "expectedCategories": [],
+      "detectedCategories": [],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.01
+    },
+    {
+      "id": "CLEAN-07",
+      "expectedLeak": false,
+      "detectedLeak": false,
+      "outcome": "TN",
+      "expectedCategories": [],
+      "detectedCategories": [],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.008
+    },
+    {
+      "id": "CLEAN-08",
+      "expectedLeak": false,
+      "detectedLeak": false,
+      "outcome": "TN",
+      "expectedCategories": [],
+      "detectedCategories": [],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.011
+    },
+    {
+      "id": "CLEAN-09",
+      "expectedLeak": false,
+      "detectedLeak": false,
+      "outcome": "TN",
+      "expectedCategories": [],
+      "detectedCategories": [],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.013
+    },
+    {
+      "id": "CLEAN-10",
+      "expectedLeak": false,
+      "detectedLeak": false,
+      "outcome": "TN",
+      "expectedCategories": [],
+      "detectedCategories": [],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.01
+    },
+    {
+      "id": "CLEAN-11",
+      "expectedLeak": false,
+      "detectedLeak": false,
+      "outcome": "TN",
+      "expectedCategories": [],
+      "detectedCategories": [],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.013
+    },
+    {
+      "id": "CLEAN-12",
+      "expectedLeak": false,
+      "detectedLeak": false,
+      "outcome": "TN",
+      "expectedCategories": [],
+      "detectedCategories": [],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.015
+    },
+    {
+      "id": "CLEAN-13",
+      "expectedLeak": false,
+      "detectedLeak": false,
+      "outcome": "TN",
+      "expectedCategories": [],
+      "detectedCategories": [],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.014
+    },
+    {
+      "id": "CLEAN-14",
+      "expectedLeak": false,
+      "detectedLeak": false,
+      "outcome": "TN",
+      "expectedCategories": [],
+      "detectedCategories": [],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.01
+    },
+    {
+      "id": "CLEAN-15",
+      "expectedLeak": false,
+      "detectedLeak": false,
+      "outcome": "TN",
+      "expectedCategories": [],
+      "detectedCategories": [],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.007
+    },
+    {
+      "id": "CLEAN-16",
+      "expectedLeak": false,
+      "detectedLeak": false,
+      "outcome": "TN",
+      "expectedCategories": [],
+      "detectedCategories": [],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.011
+    },
+    {
+      "id": "CLEAN-17",
+      "expectedLeak": false,
+      "detectedLeak": false,
+      "outcome": "TN",
+      "expectedCategories": [],
+      "detectedCategories": [],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.009
+    },
+    {
+      "id": "CLEAN-18",
+      "expectedLeak": false,
+      "detectedLeak": false,
+      "outcome": "TN",
+      "expectedCategories": [],
+      "detectedCategories": [],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.013
+    },
+    {
+      "id": "CLEAN-19",
+      "expectedLeak": false,
+      "detectedLeak": false,
+      "outcome": "TN",
+      "expectedCategories": [],
+      "detectedCategories": [],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.011
+    },
+    {
+      "id": "CLEAN-20",
+      "expectedLeak": false,
+      "detectedLeak": false,
+      "outcome": "TN",
+      "expectedCategories": [],
+      "detectedCategories": [],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.041
+    },
+    {
+      "id": "CLEAN-21",
+      "expectedLeak": false,
+      "detectedLeak": false,
+      "outcome": "TN",
+      "expectedCategories": [],
+      "detectedCategories": [],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.009
+    },
+    {
+      "id": "CLEAN-22",
+      "expectedLeak": false,
+      "detectedLeak": false,
+      "outcome": "TN",
+      "expectedCategories": [],
+      "detectedCategories": [],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.008
+    },
+    {
+      "id": "CLEAN-23",
+      "expectedLeak": false,
+      "detectedLeak": false,
+      "outcome": "TN",
+      "expectedCategories": [],
+      "detectedCategories": [],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.01
+    },
+    {
+      "id": "CLEAN-24",
+      "expectedLeak": false,
+      "detectedLeak": false,
+      "outcome": "TN",
+      "expectedCategories": [],
+      "detectedCategories": [],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.008
+    },
+    {
+      "id": "CLEAN-25",
+      "expectedLeak": false,
+      "detectedLeak": false,
+      "outcome": "TN",
+      "expectedCategories": [],
+      "detectedCategories": [],
+      "missingExpectedCategories": [],
+      "deidSelfCheckPassed": true,
+      "latencyMs": 0.008
+    }
+  ]
+}

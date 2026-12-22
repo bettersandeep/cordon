@@ -1,0 +1,20 @@
+{
+  "name": "cordon",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "benchmark": "node benchmarks/run-benchmark.mjs",
+    "build:ui": "npm --prefix static/cordon-ui run build"
+  },
+  "dependencies": {
+    "@forge/api": "8.6.1",
+    "@forge/kvs": "2.1.5",
+    "@forge/resolver": "2.0.2",
+    "@forge/sql": "4.0.13"
+  }
+}

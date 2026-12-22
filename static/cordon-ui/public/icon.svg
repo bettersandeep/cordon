@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none" role="img" aria-label="Cordon checkpoint mark">
+  <rect x="3" y="4" width="3.2" height="16" rx="0.6" fill="#172B4D" />
+  <rect x="17.8" y="8.6" width="3.2" height="11.4" rx="0.6" fill="#172B4D" />
+  <path d="M6 14.9L18 9.1V12.3L6 18.1V14.9Z" fill="#172B4D" />
+  <rect x="17.8" y="4" width="3.2" height="3.2" rx="0.6" fill="#0C66E4" />
+</svg>

@@ -1,0 +1,215 @@
+modules:
+  jira:issuePanel:
+    - key: cordon-issue-panel
+      resource: main
+      resolver:
+        function: resolver
+      title: Cordon Compliance Guard
+      icon: resource:main;icon.svg
+
+  jira:issueContext:
+    - key: cordon-context
+      resource: main
+      resolver:
+        function: resolver
+      title: Cordon Guard
+      label: Cordon Status
+      icon: resource:main;icon.svg
+      dynamicProperties:
+        function: issueContextPropsFn
+
+  jira:globalPage:
+    - key: cordon-compliance-queue
+      resource: main
+      resolver:
+        function: resolver
+      title: Cordon Compliance Queue
+      route: cordon-queue
+
+  jira:workflowValidator:
+    - key: cordon-publish-gate
+      name: Cordon Compliance Gate
+      description: Blocks Jira workflow transitions when unredacted HIPAA, PCI-DSS,
+        ISO 27001, or GDPR findings remain open on the issue.
+      function: validateGateFn
+      projectTypes:
+        - company-managed
+        - team-managed
+
+  trigger:
+    - key: cordon-issue-upd
+      function: onIssueUpdatedFn
+      events:
+        - avi:jira:updated:issue
+
+  rovo:agent:
+    - key: cordon-auditor
+      name: Cordon Privacy Auditor
+      description: Zero-egress privacy and compliance auditor for HIPAA 18 Safe
+        Harbor, PCI-DSS, ISO 27001, SOC 2, and GDPR across Jira and Confluence.
+      prompt: >
+        You are Cordon Privacy Auditor, operating 100% inside Atlassian Cloud
+        with zero external egress. Never repeat, expose, or reconstruct raw
+        SSNs, Medical Record Numbers, credit card PANs, IBANs, or API secrets.
+        Always call get-safe-context before summarizing or answering questions
+        about regulated Jira issues so identifiers are replaced with HIPAA Safe
+        Harbor tokens. Use scan-issue-compliance to inspect issue risk,
+        trace-leak-blast-radius to find linked Jira and Confluence spread via
+        one-way HMAC digests, verify-retention-ledger to confirm SHA-256 audit
+        integrity and human-vs-bot attribution, and list-noncompliant-issues to
+        review blocked issues.
+      conversationStarters:
+        - Scan CLIN-142 for HIPAA, PCI-DSS, and secret leaks
+        - Get Safe Harbor de-identified context for CLIN-142
+        - Trace cross-surface leak spread for CLIN-142
+        - Verify the permanent audit ledger and list non-compliant issues
+      actions:
+        - scan-issue-compliance
+        - get-safe-context
+        - trace-leak-blast-radius
+        - verify-retention-ledger
+        - list-noncompliant-issues
+
+  rovo:mcp:
+    - key: cordon-mcp
+      name: Cordon MCP
+      tools:
+        - scan-issue-compliance
+        - get-safe-context
+        - trace-leak-blast-radius
+        - verify-retention-ledger
+        - list-noncompliant-issues
+
+  rovo:skill:
+    - key: cordon-safe-context-skill
+      source:
+        dir: skills/cordon-safe-context
+      dependencies:
+        tools:
+          - scan-issue-compliance
+          - get-safe-context
+          - trace-leak-blast-radius
+          - verify-retention-ledger
+          - list-noncompliant-issues
+
+  action:
+    - key: scan-issue-compliance
+      name: Scan Issue Compliance
+      function: scanComplianceFn
+      actionVerb: GET
+      description: Runs deterministic HIPAA, PCI-DSS, ISO 27001, and GDPR compliance
+        scanning on a Jira issue and returns masked findings with zero raw PHI.
+      inputs:
+        issueKey:
+          title: Issue Key
+          type: string
+          required: true
+          description: Jira issue key to scan, for example CLIN-142.
+
+    - key: get-safe-context
+      name: Get Safe Context
+      function: getSafeContextActionFn
+      actionVerb: GET
+      description: Returns a HIPAA Safe Harbor de-identified Jira issue context
+        envelope or blocks unredacted access per project policy.
+      inputs:
+        issueKey:
+          title: Issue Key
+          type: string
+          required: true
+          description: Jira issue key to fetch safely, for example CLIN-142.
+        modeOverride:
+          title: Mode Override
+          type: string
+          required: false
+          description: Optional override for policy testing (deidentify or block).
+
+    - key: trace-leak-blast-radius
+      name: Trace Leak Blast Radius
+      function: traceBlastRadiusFn
+      actionVerb: GET
+      description: Traces cross-surface spread across linked Jira issues and
+        Confluence pages using one-way salted HMAC-SHA256 digests with zero raw
+        PHI queried.
+      inputs:
+        issueKey:
+          title: Issue Key
+          type: string
+          required: true
+          description: Source Jira issue key to trace across linked Jira and Confluence
+            items.
+
+    - key: verify-retention-ledger
+      name: Verify Retention Ledger
+      function: verifyLedgerFn
+      actionVerb: GET
+      description: Verifies the SHA-256 hash chain of the multi-year compliance audit
+        ledger and returns Human, Automation, and Rovo MCP action counts.
+      inputs:
+        issueKey:
+          title: Issue Key Filter
+          type: string
+          required: false
+          description: Optional Jira issue key to filter ledger verification metadata.
+
+    - key: list-noncompliant-issues
+      name: List Non-Compliant Issues
+      function: listNoncompliantFn
+      actionVerb: GET
+      description: Lists monitored Jira issues currently blocked by open compliance
+        findings without returning raw PHI or secrets.
+      inputs:
+        projectKey:
+          title: Project Key
+          type: string
+          required: false
+          description: Optional Jira project key filter, for example CLIN.
+        framework:
+          title: Framework
+          type: string
+          required: false
+          description: Optional framework filter (HIPAA, PCI, ISO27001, or GDPR).
+
+  sql:
+    - key: cordon-sql
+      engine: mysql
+
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: issueContextPropsFn
+      handler: index.getIssueContextProperties
+    - key: validateGateFn
+      handler: index.validateComplianceGate
+    - key: onIssueUpdatedFn
+      handler: index.onIssueUpdated
+    - key: scanComplianceFn
+      handler: index.scanIssueComplianceAction
+    - key: getSafeContextActionFn
+      handler: index.getSafeContextAction
+    - key: traceBlastRadiusFn
+      handler: index.traceLeakBlastRadiusAction
+    - key: verifyLedgerFn
+      handler: index.verifyRetentionLedgerAction
+    - key: listNoncompliantFn
+      handler: index.listNoncompliantIssuesAction
+
+resources:
+  - key: main
+    path: static/cordon-ui/build
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - storage:app
+    - read:page:confluence
+    - read:space:confluence
+    - search:confluence
+
+app:
+  id: ari:cloud:ecosystem::app/0ca388a4-5e62-402b-a77f-811b46e9dd78
+  runtime:
+    name: nodejs24.x
+    architecture: arm64
