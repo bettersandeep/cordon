@@ -997,6 +997,8 @@ export async function openBreachTriageTask(payload = {}, context = {}, deps = {}
       } catch {
         // Non-fatal if Relates link type has custom name
       }
+    } else {
+      throw new Error(`Jira could not create breach triage issue (${createRes?.status ?? 'unknown error'}).`);
     }
   }
 
@@ -1463,9 +1465,13 @@ export async function onIssueUpdated(event = {}, context = {}, deps = {}) {
     await vault.clearWaiver(issueKey);
   }
 
-  const finalFindings = waiverStillValid
-    ? scan.findings.map((f) => ({ ...f, status: 'WAIVED' }))
-    : scan.findings;
+  const priorRedacted = (existing.findings || []).filter((f) => f.status === 'REDACTED');
+  const finalFindings =
+    scan.findings.length === 0 && priorRedacted.length > 0
+      ? priorRedacted
+      : waiverStillValid
+        ? scan.findings.map((f) => ({ ...f, status: 'WAIVED' }))
+        : scan.findings;
 
   await vault.saveIssueFindings(
     {

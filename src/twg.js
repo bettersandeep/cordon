@@ -110,10 +110,7 @@ async function discoverViaTeamworkGraph(asUser, issueKey, issueId, cloudId) {
       : `ari:cloud:jira:site:issue/${issueId || issueKey}`;
 
   try {
-    const res = await asUser.requestTeamworkGraph({
-      query: TWG_RELATED_QUERY,
-      variables: { issueAri },
-    });
+    const res = await asUser.requestTeamworkGraph(TWG_RELATED_QUERY, { issueAri });
     if (!res || res.ok === false || (typeof res.status === 'number' && res.status >= 400)) {
       return {
         ok: false,

@@ -255,7 +255,7 @@ function sanitizeSpreadForStorage(spread) {
           : [],
         tokenHmac: String(m.tokenHmac || ''),
         status: m.status === 'REDACTED' ? 'REDACTED' : 'EXPOSED',
-        url: typeof m.url === 'string' ? m.url : undefined,
+        url: typeof m.url === 'string' ? sanitizeVaultText(m.url, 240) : undefined,
       }))
     : [];
   return {

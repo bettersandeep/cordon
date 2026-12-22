@@ -7,7 +7,7 @@ Every scan, redaction, and audit record runs inside Atlassian Cloud with zero ex
 Judges: start with [JUDGES.md](JUDGES.md).
 Legal and support: [PRIVACY.md](PRIVACY.md), [TERMS.md](TERMS.md), [SUPPORT.md](SUPPORT.md).
 
-![Cordon Compliance Guard in Jira showing HIPAA/PCI findings, live 24h/72h/60d breach clocks, and local WASM attachment redactor](docs/screenshots/cordon-compliance-guard.png)
+![Cordon Compliance Guard in Jira showing HIPAA/PCI findings, live 24h/72h/60d breach clocks, and local canvas attachment redactor](docs/screenshots/cordon-compliance-guard.png)
 
 ## Why teams use Cordon
 
@@ -27,15 +27,15 @@ Cordon runs deterministic pattern and checksum detectors locally inside Forge wi
 
 - **HIPAA 18 Safe Harbor:** Social Security Numbers, Medical Record Numbers (MRNs), Medicare Beneficiary Identifiers (MBIs), DEA numbers, dates tied to clinical context, patient contact details, street addresses, patient name context patterns, and ICD-10 diagnosis codes.
 - **PCI-DSS:** Credit and debit card PANs verified with a Luhn checksum plus CVV context checks.
-- **ISO 27001 and SOC 2 Secrets:** AWS access keys (`AKIA...`), GitHub and GitLab personal access tokens, Stripe keys, PEM private key headers, JWT tokens, and database connection strings.
-- **GDPR:** IBAN numbers checked with mod-97 validation, EU national identifiers, and personal email plus phone combinations.
+- **ISO 27001 and SOC 2 Secrets:** AWS access keys (`AKIA...`), GitHub personal access tokens (`ghp_...`, `github_pat_...`), Stripe keys, PEM private key headers, JWT tokens, and database connection strings.
+- **GDPR:** IBAN numbers checked with ISO 13616 mod-97 validation.
 
 Cordon includes a false-positive guard that ignores Jira issue keys (`CLIN-142`), semantic versions (`v2.14.0`), git commit SHAs, ISO release dates (`2026-12-22`), non-Luhn build numbers, and RFC 1918 private IPs (`10.0.1.42`).
 
 ### 2. Native Jira workflow gate and 1-click Safe Harbor redaction
 
 When unredacted findings are open on an issue, Cordon locks the `jira:workflowValidator` gate and updates the collapsed sidebar badge to show status such as `BLOCKED - 3 HIPAA`.
-Issue owners can click **Redact now** inside the `Cordon Compliance Guard` issue panel to replace detected values with Safe Harbor tokens (`[PATIENT_1]`, `[MRN_1]`, `[SSN_REDACTED]`, `[PAN_REDACTED]`) using `api.asUser()`.
+Issue owners can click **Redact** inside the `Cordon Compliance Guard` issue panel to replace detected values with Safe Harbor tokens (`[PATIENT_1]`, `[MRN_1]`, `[SSN_REDACTED]`, `[PAN_REDACTED]`) using `api.asUser()`.
 Redacting open findings unblocks workflow transitions and shows an amber reminder that Jira change history and Confluence page history may still retain prior revisions.
 
 ### 3. Safe-Context MCP firewall for Rovo and coding agents

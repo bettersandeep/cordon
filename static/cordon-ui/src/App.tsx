@@ -75,7 +75,7 @@ const ALL_FRAMEWORKS: Array<{ id: FrameworkId; title: string; description: strin
   {
     id: 'GDPR',
     title: 'GDPR Identifiers',
-    description: 'Mod-97 IBANs, EU national IDs, personal contact pairs',
+    description: 'ISO 13616 mod-97 validated IBANs',
   },
 ];
 
@@ -679,11 +679,13 @@ function IssuePanelView({
           <div role="region" aria-label="Unverified attachments">
             <SectionMessage
               appearance="warning"
-              title={`${state.unverifiedAttachments.length} attachment not scanned`}
+              title={`${state.unverifiedAttachments.length} attachment${
+                state.unverifiedAttachments.length === 1 ? '' : 's'
+              } not scanned`}
             >
               <p>
-                Image pixels and scanned PDFs are not inspected by text rules. Run the zero-egress in-browser redactor
-                to inspect and redact locally before sharing.
+                Text rules do not inspect image pixels or scanned PDFs. Open the local browser canvas redactor to mask
+                sensitive regions and export a clean PNG with zero external egress.
               </p>
               <div className="attachment-list">
                 {state.unverifiedAttachments.map((att) => {
@@ -708,7 +710,7 @@ function IssuePanelView({
                         >
                           {activeRedactorAttachment?.id === att.id
                             ? 'Hide local redactor'
-                            : 'Scan attachment locally (WASM)'}
+                            : 'Open local canvas redactor'}
                         </Button>
                       ) : (
                         <Lozenge appearance="moved">Manual PDF check</Lozenge>

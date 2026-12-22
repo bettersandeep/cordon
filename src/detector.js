@@ -626,10 +626,10 @@ export function maskPreview(value, category) {
       return `${compact.slice(0, 2)}** **** **** ${compact.slice(-4)}`;
     }
     case 'CUSTOM_PATTERN': {
-      if (norm.length <= 6) {
-        return '***';
+      if (norm.length < 10) {
+        return '[CUSTOM_MASKED]';
       }
-      return `${norm.slice(0, 3)}***${norm.slice(-3)}`;
+      return `${norm.slice(0, 2)}***${norm.slice(-2)}`;
     }
     default:
       return '***';
